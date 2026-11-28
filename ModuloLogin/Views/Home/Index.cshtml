@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold"> Taller Automotriz</h1>
+    <p class="lead text-muted">Sistema de mantenimiento automotriz </p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Hola, <strong>@User.Identity.Name</strong></p>
+        <a asp-controller="Perfil" asp-action="Index" class="btn btn-primary">Ir a mi perfil</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary me-2">Iniciar sesión</a>
+        <a asp-controller="Account" asp-action="Registro" class="btn btn-outline-primary">Crear cuenta</a>
+    }
+</div>

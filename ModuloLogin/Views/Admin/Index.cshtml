@@ -1,0 +1,93 @@
+@model List<UsuarioDto>
+@{
+    ViewData["Title"] = "Administración de usuarios";
+}
+
+<h3 class="mb-3">Administración de usuarios</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Cambiar rol</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var usuario in Model)
+                    {
+                        <tr>
+                            <td>@usuario.Nombre</td>
+                            <td>@usuario.Email</td>
+                            <td>
+                                @if (usuario.Rol == "Administrador")
+                                {
+                                    <span class="badge bg-danger">Administrador</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary">@usuario.Rol</span>
+                                }
+                            </td>
+                            <td>
+                                @if (usuario.Habilitado)
+                                {
+                                    <span class="badge bg-success">Habilitado</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Deshabilitado</span>
+                                }
+                                @if (usuario.Bloqueado)
+                                {
+                                    <span class="badge bg-warning text-dark">Bloqueado temporalmente</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-action="CambiarRol" method="post" class="d-flex gap-1">
+                                    <input type="hidden" name="id" value="@usuario.Id" />
+                                    <select name="rol" class="form-select form-select-sm" style="width: auto" aria-label="Rol de @usuario.Email">
+                                        <option value="Cliente" selected="@(usuario.Rol == "Cliente")">Cliente</option>
+                                        <option value="Administrador" selected="@(usuario.Rol == "Administrador")">Administrador</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Guardar</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form asp-action="CambiarEstado" method="post">
+                                    <input type="hidden" name="id" value="@usuario.Id" />
+                                    @if (usuario.Habilitado)
+                                    {
+                                        <input type="hidden" name="habilitar" value="false" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('¿Seguro que quieres deshabilitar esta cuenta?');">
+                                            Deshabilitar
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <input type="hidden" name="habilitar" value="true" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Habilitar</button>
+                                    }
+                                </form>
+                                @if (usuario.Bloqueado)
+                                {
+                                    <form asp-action="Desbloquear" method="post" class="mt-1">
+                                        <input type="hidden" name="id" value="@usuario.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-warning">Desbloquear</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
